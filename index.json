@@ -19800,8 +19800,8 @@
     },
     {
       "path": "localize_dict.json",
-      "hash": "6b8f6baf35692ec05b4e21a347f1e312a94eeadf89d49daa40906d591633677c",
-      "size": 459368
+      "hash": "1601dcea391da7eaaed517de21624a0b6cae455f45ae9448f3a529e1505548b6",
+      "size": 460544
     },
     {
       "path": "race_jikkyo_comment_dict.json",
@@ -19815,8 +19815,8 @@
     },
     {
       "path": "text_data_dict.json",
-      "hash": "c077f85a10d77fe2d85c4e8dcbacfde0ed1b349ffcb2322784438b1247aaba7d",
-      "size": 3423948
+      "hash": "913287594a40324fbb25bc119620051f0dcd062308b83ac7a96cada2eadff370",
+      "size": 3423976
     }
   ]
 }
