@@ -1,6 +1,6 @@
 {
-  "name": "UmaTL",
-  "description": "The first and main translation patch feeding multiple Uma projects, continued for Hachimi. Original translation of all game parts supplemented by community contributions and global imports. Combining natural English localization with a Japanese-first approach and a focus on retaining lore.",
+  "name": "UmaTL English with Skill Data",
+  "description": "The first and main translation patch feeding multiple Uma projects, continued for Hachimi. Original translation of all game parts supplemented by community contributions and global imports. Combining natural English localization with a Japanese-first approach and a focus on retaining lore. In this version, skill descriptions are replaced with exact conditions and numeric values. This has becomes a legacy/backup repo, as the functionality is now built into Hachimi.",
   "homepage": "https://umatl.noccu.art",
   "links": [
     [
