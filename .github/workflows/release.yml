@@ -13,19 +13,11 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: release
-          fetch-depth: 0
 
-      - uses: actions/checkout@v4
-        with:
-          repository: UmaTL/hachimi-tl-en
-          ref: main
-          fetch-depth: 0
-          path: base_tl
-
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
             python-version: "3.12"
 
@@ -38,27 +30,17 @@ jobs:
 
       - name: Merge changes
         run: |
-          echo "Merging tl"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          rm -rf localized_data
-          mv -f base_tl/localized_data .
-
-          echo "Merging skill data"
+          git remote add base_tl https://github.com/UmaTL/hachimi-tl-en.git
+          git fetch origin main --depth=1
+          git fetch base_tl main --depth=1
+          git restore -s origin/main --worktree -- ':(glob)*'
+          git restore -s base_tl/main --worktree -- localized_data
+          cp -f info.json localized_data/info.json
           curl -o skill_data_dict.json https://raw.githubusercontent.com/UmaTL/hachimi-sd/refs/heads/main/localized_data/text_data_dict.json
           python merge_skill_data.py
+          python gen_index.py > /dev/null
 
-      - uses: stefanzweifel/git-auto-commit-action@v5
+      - uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: Merge changes
           branch: release
-          file_pattern: 'localized_data/*'
-
-      - name: Create index
-        run: python gen_index.py
-
-      - uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: Update index
-          branch: release
-          file_pattern: 'localized_data/* index.json'
